@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071112">
+<title>NEXUS TRADING</title>
+<style>
+:root{--bg:#071112;--panel:#0d1b1d;--panel2:#102326;--line:#1c3a3d;--text:#e9f5f3;--muted:#8aa6a3;--teal:#32e0c0;--green:#36d399;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#103436 0,transparent 35%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{font-weight:850;letter-spacing:2px;font-size:22px}.brand span{color:var(--teal)}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 7px}.sub{color:var(--muted);margin:0 0 24px}.notice{border:1px solid #6a5524;background:#211d10;color:#e9d69b;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;margin-bottom:20px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px;border-radius:10px;font-weight:700}.tabs button.active{background:#123b38;border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.label{color:var(--muted);font-size:12px}.value{font-size:27px;font-weight:800;margin:9px 0 4px}.small{font-size:12px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}
+.section{margin-top:20px}.section h2{font-size:17px;margin:0 0 12px}.wide{grid-column:span 2}.bars{height:145px;display:flex;align-items:end;gap:8px;padding:12px 2px 0}.bar{flex:1;background:linear-gradient(180deg,var(--teal),#176d67);border-radius:6px 6px 2px 2px;min-width:8px;position:relative}.bar:after{content:attr(data-day);position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td:last-child,th:last-child{text-align:right}.pill{padding:4px 8px;border-radius:20px;background:#153b35;color:var(--green);font-size:11px}.empty{color:var(--muted);padding:16px 0;font-size:13px;line-height:1.5}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.wide{grid-column:span 2}.value{font-size:24px}main{padding:20px 13px 36px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">NEXUS <span>TRADING</span></div><div class="tag">PRIVATE DASHBOARD · PREVIEW</div></div>
+  <h1>Performance Overview</h1>
+  <p class="sub">Signal statistics and trade journal</p>
+  <div class="notice"><b>Demo preview:</b> angka di bawah hanyalah data contoh, bukan keputusan atau prestasi sebenar. Dashboard ini belum disambungkan kepada TradingView atau pangkalan data. Jangan masukkan maklumat akaun atau kata laluan di sini.</div>
+  <div class="tabs" role="tablist">
+    <button class="active" data-period="daily">Daily</button><button data-period="weekly">Weekly</button><button data-period="monthly">Monthly</button>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="label">Signals</div><div class="value" id="signals">12</div><div class="small">Demo records</div></div>
+    <div class="card"><div class="label">TP1 hit rate</div><div class="value green" id="wr">58.3%</div><div class="small">Illustrative only</div></div>
+    <div class="card"><div class="label">TP1 hits</div><div class="value" id="wins">7</div><div class="small">Demo records</div></div>
+    <div class="card"><div class="label">SL hits</div><div class="value red" id="losses">5</div><div class="small">Demo records</div></div>
+    <div class="card wide"><h2>Signal activity</h2><div class="bars" id="bars"><div class="bar" style="height:45%" data-day="M"></div><div class="bar" style="height:75%" data-day="T"></div><div class="bar" style="height:55%" data-day="W"></div><div class="bar" style="height:90%" data-day="T"></div><div class="bar" style="height:35%" data-day="F"></div><div class="bar" style="height:65%" data-day="S"></div><div class="bar" style="height:25%" data-day="S"></div></div><p class="small">Sample signal count by day</p></div>
+    <div class="card wide"><h2>Target breakdown</h2><table><tbody><tr><td>TP1</td><td id="tp1">7</td></tr><tr><td>TP2</td><td id="tp2">4</td></tr><tr><td>TP3</td><td id="tp3">2</td></tr><tr><td>SL</td><td id="sl">5</td></tr></tbody></table><p class="small">Example counts only; TP levels may overlap.</p></div>
+  </div>
+  <div class="section card"><h2>Recent signal history</h2><div class="empty">Belum ada rekod sebenar. Selepas sambungan backend dibuat, sejarah BUY/SELL, entry, TP dan SL akan dipaparkan di sini.</div><table><thead><tr><th>Time</th><th>Pair</th><th>Signal</th><th>Status</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>—</td><td><span class="pill">Awaiting data</span></td></tr></tbody></table></div>
+  <p class="small" style="text-align:center;margin-top:22px">NEXUS TRADING · Educational statistics dashboard</p>
+</main>
+<script>
+const demo={daily:{signals:12,wins:7,losses:5,tp2:4,tp3:2,bars:[45,75,55,90,35,65,25]},weekly:{signals:48,wins:29,losses:19,tp2:17,tp3:9,bars:[50,70,35,85,60,40,75]},monthly:{signals:186,wins:109,losses:77,tp2:64,tp3:31,bars:[65,45,80,55,90,70,50]}};
+document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const d=demo[btn.dataset.period];document.getElementById('signals').textContent=d.signals;document.getElementById('wins').textContent=d.wins;document.getElementById('losses').textContent=d.losses;document.getElementById('wr').textContent=(100*d.wins/d.signals).toFixed(1)+'%';document.getElementById('tp1').textContent=d.wins;document.getElementById('tp2').textContent=d.tp2;document.getElementById('tp3').textContent=d.tp3;document.getElementById('sl').textContent=d.losses;document.querySelectorAll('.bar').forEach((bar,i)=>bar.style.height=d.bars[i]+'%')}));
+</script>
+</body></html>
